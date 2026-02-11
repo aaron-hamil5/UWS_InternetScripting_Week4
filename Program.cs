@@ -8,8 +8,8 @@ class Program
     {
         Console.WriteLine("--WEEK 4 EXERCISES--");
         Console.WriteLine("Please select from the following options to view the exercise outcome:");
-        Console.WriteLine("1: Joining Tables");  //TODO: Add Exercise name here
-        Console.WriteLine("2: NAME_HERE");  //TODO: Add Exercise name here
+        Console.WriteLine("1: Joining Tables");
+        Console.WriteLine("2: Filtering by Country");
         Console.WriteLine("3: NAME_HERE");  //TODO: Add Exercise name here
         Console.WriteLine("4: NAME_HERE");  //TODO: Add Exercise name here
         Console.WriteLine("5: Quit");
@@ -72,7 +72,25 @@ class Program
 
         static void Exercise2()
         {
+            NorthwindDatabase db = new NorthwindDatabase();
+            Console.WriteLine("Create a console application that connects to the SQLite Northwind Database.");
+            Console.WriteLine("Prompt the end user to enter the name of a country.");
+            Console.WriteLine("Display all the 'Customer Names' in the country entered, and list those names in alphabetical order.");
+            Console.WriteLine();
             //TODO: Add Exercise here
+            Console.Write("Enter a country: ");
+            String country = Console.ReadLine();
+            Console.WriteLine();
+
+            List<Customer> customCustomers = db.Customers.Where(c => c.Country == country).OrderBy(c => c.CustomerName).ToList();
+
+            Console.WriteLine($"Displaying customers based in {country}:");
+
+            foreach (Customer customer in customCustomers)
+            {
+                Console.WriteLine($"{customer.CustomerName}");
+            }
+
             AnyKeyQuit();
         }
 

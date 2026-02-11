@@ -37,3 +37,14 @@ public class ProductSupplier
     public String Unit {set; get;}
     public Double Price {set; get;}
 }
+
+public class Customer
+{
+    public Int32 CustomerID {set; get;}
+    public String CustomerName {set; get;}
+    public String ContactName {set; get;}
+    public String Address {set; get;}
+    public String City {set; get;}
+    public String PostalCode {set; get;}
+    public String Country {set; get;}
+}
