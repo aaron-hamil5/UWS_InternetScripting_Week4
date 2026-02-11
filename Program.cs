@@ -12,7 +12,7 @@ class Program
         Console.WriteLine("1: Joining Tables");
         Console.WriteLine("2: Filtering by Country");
         Console.WriteLine("3: Filtering by Price");
-        Console.WriteLine("4: NAME_HERE");  //TODO: Add Exercise name here
+        Console.WriteLine("4: Filtering by Category");
         Console.WriteLine("5: Quit");
         Console.WriteLine("Created by: Aaron Hamilton | Banner ID:B00869530");
         Console.WriteLine("");
@@ -121,7 +121,35 @@ class Program
         
         static void Exercise4()
         {
+            NorthwindDatabase db = new NorthwindDatabase();
+            Console.WriteLine("Create a console application that connects to the SQLite Northwind Database.");
+            Console.WriteLine("Prompt the end user to enter a minimum price and a maximum price.");
+            Console.WriteLine("Display all the 'Products Names' whose price lies between those values entered.");
+            Console.WriteLine("Finally, order the 'Products Name' in ascending order with respect to the 'Product Price'.");
+            Console.WriteLine();
             //TODO: Add Exercise here
+
+            Console.Write("Enter Category Name: ");
+            String category = Console.ReadLine();
+
+            List<ProductCategory> productCategories = db.Categories.Where(c => c.CategoryName == category).Join(db.Products,
+            c => c.CategoryID, p => p.CategoryID,
+            (c, p) => new ProductCategory()
+            {
+                CategoryID = p.CategoryID,
+                CategoryName = c.CategoryName,
+                Description = c.Description,
+                ProductID = p.ProductID,
+                ProductName = p.ProductName,
+                SupplierID = p.SupplierID,
+                Unit = p.Unit,
+                Price = p.Price
+            }).OrderBy(p => p.ProductName).ToList();
+
+            foreach (ProductCategory productCategory in productCategories)
+            {
+                Console.WriteLine($"{productCategory.ProductName}");
+            }
             AnyKeyQuit();
         }
 
