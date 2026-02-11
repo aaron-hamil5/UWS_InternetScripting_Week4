@@ -1,4 +1,5 @@
 ﻿using NorthwindContext;
+using SQLitePCL;
 
 namespace UWS_InternetScripting_Week4;
 
@@ -10,7 +11,7 @@ class Program
         Console.WriteLine("Please select from the following options to view the exercise outcome:");
         Console.WriteLine("1: Joining Tables");
         Console.WriteLine("2: Filtering by Country");
-        Console.WriteLine("3: NAME_HERE");  //TODO: Add Exercise name here
+        Console.WriteLine("3: Filtering by Price");
         Console.WriteLine("4: NAME_HERE");  //TODO: Add Exercise name here
         Console.WriteLine("5: Quit");
         Console.WriteLine("Created by: Aaron Hamilton | Banner ID:B00869530");
@@ -77,7 +78,7 @@ class Program
             Console.WriteLine("Prompt the end user to enter the name of a country.");
             Console.WriteLine("Display all the 'Customer Names' in the country entered, and list those names in alphabetical order.");
             Console.WriteLine();
-            //TODO: Add Exercise here
+            
             Console.Write("Enter a country: ");
             String country = Console.ReadLine();
             Console.WriteLine();
@@ -96,7 +97,25 @@ class Program
 
         static void Exercise3()
         {
+            NorthwindDatabase db = new NorthwindDatabase();
+            Console.WriteLine("Create a console application that connects to the SQLite Northwind Database.");
+            Console.WriteLine("Prompt the end user to enter a minimum price and a maximum price.");
+            Console.WriteLine("Display all the 'Products Names' whose price lies between those values entered.");
+            Console.WriteLine("Finally, order the 'Products Name' in ascending order with respect to the 'Product Price'.");
+            Console.WriteLine();
             //TODO: Add Exercise here
+            Console.Write("Minimum Price: £");
+            Double minPrice = Double.Parse(Console.ReadLine());
+            Console.Write("Maximum Price: £");
+            Double maxPrice = Double.Parse(Console.ReadLine());
+
+            List<Product> filteredProducts = db.Products.Where(p => p.Price >= minPrice && p.Price <= maxPrice).OrderBy(p => p.Price).ToList();
+
+            foreach (Product product in filteredProducts)
+            {
+                Console.WriteLine($"{product.ProductName} (£{product.Price})");
+            }
+
             AnyKeyQuit();
         }
         
